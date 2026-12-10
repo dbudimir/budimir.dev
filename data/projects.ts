@@ -2,6 +2,51 @@ import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
+    title: 'Earshot',
+    video: null,
+    images: [
+      {
+        src: '/static/images/earshot-1-drag.webp',
+        alt: 'Earshot selection marquee dragged over a paragraph in a PDF',
+        height: 484,
+        width: 774,
+      },
+      {
+        src: '/static/images/earshot-2-reading.webp',
+        alt: 'Earshot reading aloud with live yellow word highlight and menu controls',
+        height: 484,
+        width: 774,
+      },
+      {
+        src: '/static/images/earshot-3-menu-popover.webp',
+        alt: 'Earshot menu bar popover showing voice picker and 0.5x to 3x speed slider',
+        height: 484,
+        width: 774,
+      },
+      {
+        src: '/static/images/earshot-4-onboarding.webp',
+        alt: 'Earshot first-launch Screen Recording permissions onboarding screen',
+        height: 484,
+        width: 774,
+      },
+      {
+        src: '/static/images/earshot-5-terminal.webp',
+        alt: 'Earshot reading unselectable terminal output with live word highlighting',
+        height: 484,
+        width: 774,
+      },
+    ],
+    description: [
+      'Earshot is a free, on-device text-to-speech app for Mac. Drag a box over any text on your screen—PDFs, screenshots, Terminal output, Slack, or locked web pages—and it reads aloud with live word-by-word highlighting that tracks the window as it moves or scrolls.',
+      'Built natively in Swift and AppKit/SwiftUI using Apple Vision for on-device OCR and Kokoro neural TTS on MLX (Apple Silicon), with zero cloud uploads, accounts, or subscriptions. Distributed via both the Mac App Store and a notarized Sparkle-updated DMG, alongside a Next.js + StyleX marketing site on Vercel.',
+    ],
+    tags: ['macos', 'swift', 'swiftui', 'mlx', 'ocr', 'next.js'],
+    links: [
+      { linkText: 'clickdragread.com', url: 'https://clickdragread.com/' },
+      { linkText: 'download for mac', url: 'https://clickdragread.com/releases' },
+    ],
+  },
+  {
     title: 'Loading Screenz',
     video: null,
     images: [
