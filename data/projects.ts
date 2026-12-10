@@ -188,7 +188,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Vodium',
-    video: { kind: 'mp4', src: '/static/images/vodium-demo.mp4' },
+    video: { kind: 'mp4', src: '/static/images/vodium-demo.mp4', hasAudio: true },
     images: [
       { src: '/static/images/vodium-website.webp', alt: 'Vodium website thumbnail', height: 242, width: 446 },
       { src: '/static/images/vodium.webp', alt: 'Vodium thumbnail', height: 242, width: 446 },
