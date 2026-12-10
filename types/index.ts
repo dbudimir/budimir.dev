@@ -35,7 +35,7 @@ export interface ProjectLink {
   url: string;
 }
 
-export type VideoSource = { kind: 'youtube'; id: string } | { kind: 'mp4'; src: string };
+export type VideoSource = { kind: 'mp4'; src: string };
 
 export interface Project {
   title: string;

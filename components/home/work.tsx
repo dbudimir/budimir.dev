@@ -43,8 +43,7 @@ const ThumbSlot = styled.div`
     object-fit: contain;
   }
 
-  video,
-  iframe {
+  video {
     max-height: 100%;
     border-radius: 10px;
   }
@@ -54,28 +53,11 @@ interface VideoMediaProps {
   video: VideoSource;
 }
 
-const VideoMedia = ({ video }: VideoMediaProps) => {
-  switch (video.kind) {
-    case 'mp4':
-      return (
-        <video autoPlay loop muted playsInline preload="none">
-          <source src={video.src} type="video/mp4" />
-        </video>
-      );
-    case 'youtube':
-      return (
-        <iframe
-          src={`https://www.youtube.com/embed/${video.id}`}
-          title="YouTube video player"
-          width="420"
-          height="240"
-          loading="lazy"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
-      );
-  }
-};
+const VideoMedia = ({ video }: VideoMediaProps) => (
+  <video autoPlay loop muted playsInline preload="none">
+    <source src={video.src} type="video/mp4" />
+  </video>
+);
 
 const Work = () => {
   const [openProjects, toggleProject] = useToggleSet<number>();

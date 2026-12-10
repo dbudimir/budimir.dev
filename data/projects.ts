@@ -3,7 +3,7 @@ import type { Project } from '../types';
 export const projects: Project[] = [
   {
     title: 'Earshot',
-    video: null,
+    video: { kind: 'mp4', src: '/static/images/earshot-demo.mp4' },
     images: [
       {
         src: '/static/images/earshot-1-drag.webp',
@@ -43,6 +43,7 @@ export const projects: Project[] = [
     tags: ['macos', 'swift', 'swiftui', 'mlx', 'ocr', 'next.js'],
     links: [
       { linkText: 'clickdragread.com', url: 'https://clickdragread.com/' },
+      { linkText: 'brand guidelines', url: 'https://clickdragread.com/brand' },
       { linkText: 'download for mac', url: 'https://clickdragread.com/releases' },
     ],
   },
@@ -187,7 +188,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Vodium',
-    video: { kind: 'youtube', id: 'qW8KuYBWwCU' },
+    video: { kind: 'mp4', src: '/static/images/vodium-demo.mp4' },
     images: [
       { src: '/static/images/vodium-website.webp', alt: 'Vodium website thumbnail', height: 242, width: 446 },
       { src: '/static/images/vodium.webp', alt: 'Vodium thumbnail', height: 242, width: 446 },
