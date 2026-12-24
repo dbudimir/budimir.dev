@@ -1,0 +1,81 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: visible;
+}
+
+.glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px rgba(244, 196, 78, 0.55));
+}
+
+.burstItem {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: sparklePop var(--duration) cubic-bezier(0.22, 1, 0.36, 1) var(--delay) forwards;
+}
+
+.twinkleItem {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation:
+    twinkleEnter 450ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay) forwards,
+    twinklePulse var(--duration) ease-in-out calc(var(--delay) + 450ms) infinite;
+}
+
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0px, 8px) scale(0) rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--dx) * 0.35), calc(var(--dy) * 0.35)) scale(1.28)
+      rotate(calc(var(--rot) * 0.4));
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--dx) * 0.72), calc(var(--dy) * 0.72)) scale(0.95)
+      rotate(calc(var(--rot) * 0.75));
+  }
+  80% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) translate(calc(var(--dx) * 0.92), calc(var(--dy) * 0.92)) scale(1.06)
+      rotate(calc(var(--rot) * 0.92));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.2) rotate(var(--rot));
+  }
+}
+
+@keyframes twinkleEnter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(-25deg);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes twinklePulse {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(0.55) rotate(18deg);
+  }
+}

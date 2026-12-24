@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Content from '../components/home/content';
+import Content from '../../components/home/content';
 
 export const metadata: Metadata = {
   title: 'David Budimir',

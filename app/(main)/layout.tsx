@@ -2,8 +2,8 @@ import { GoogleTagManager } from '@next/third-parties/google';
 import { GeistMono } from 'geist/font/mono';
 import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
-import StyledComponentsRegistry from '../lib/registry';
-import '../styles/global.scss';
+import StyledComponentsRegistry from '../../lib/registry';
+import '../../styles/global.scss';
 
 export const metadata: Metadata = {
   icons: {

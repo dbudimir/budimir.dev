@@ -1,0 +1,68 @@
+.page {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f3f5f4 58%, #e8ecea 100%);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1a1a1a;
+  padding: 28px 16px;
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding-inline: 12px;
+  flex-shrink: 0;
+}
+
+.greeting {
+  font-family: var(--font-christmas), Georgia, serif;
+  font-size: clamp(36px, 5.4vh, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #1e3a2b;
+}
+
+.tagline {
+  font-size: clamp(15px, 2.1vh, 18px);
+  line-height: 1.45;
+  color: #4a453d;
+  max-width: 28ch;
+}
+
+.taglinePunch {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  color: #9e2f28;
+}
+
+.toasterWrap {
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 1;
+}

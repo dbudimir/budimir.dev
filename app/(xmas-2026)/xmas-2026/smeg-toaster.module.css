@@ -1,0 +1,247 @@
+.stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.svg {
+  width: 100%;
+  max-height: 54dvh;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 16px 24px rgba(30, 42, 40, 0.12));
+  transition: filter 0.6s ease;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  filter: brightness(1.07);
+}
+
+/* 1. Lever animation */
+.leverGroup {
+  cursor: pointer;
+  transform: translateY(0px);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.isToasting .leverGroup {
+  transform: translateY(72px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2. Dial number strip */
+.dialStrip {
+  transition: transform 0.32s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* 3. Throbbing body & red aura */
+.bodyRig {
+  transform-origin: 260px 310px;
+  transition: transform 0.4s ease;
+}
+
+.isToasting {
+  animation: toasterAuraPulse 1.5s ease-in-out infinite;
+}
+
+.isToasting .bodyRig {
+  animation: toasterThrob 1.5s ease-in-out infinite;
+}
+
+@keyframes toasterThrob {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.016, 0.992);
+  }
+}
+
+@keyframes toasterAuraPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 16px 24px rgba(30, 42, 40, 0.14)) drop-shadow(0 0 18px rgba(255, 68, 28, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 16px 24px rgba(30, 42, 40, 0.14)) drop-shadow(0 0 36px rgba(255, 59, 31, 0.6));
+  }
+}
+
+/* 4. Internal red-orange heating glow & body tint */
+.slotGlow,
+.bodyHeatTint {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  pointer-events: none;
+}
+
+.isToasting .slotGlow {
+  opacity: 1;
+  animation: glowIntensity 1.5s ease-in-out infinite;
+}
+
+.isToasting .bodyHeatTint {
+  opacity: 0.42;
+  animation: tintPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes glowIntensity {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes tintPulse {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+/* 5. Rising heat shimmer lines */
+.heatShimmer {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.isToasting .heatShimmer {
+  opacity: 1;
+}
+
+.shimmerWave {
+  stroke-dasharray: 26 22;
+  stroke-dashoffset: 0;
+}
+
+.isToasting .shimmerWave1 {
+  animation: shimmerRise 1.6s linear infinite;
+}
+
+.isToasting .shimmerWave2 {
+  animation: shimmerRise 1.9s linear infinite 0.35s;
+}
+
+.isToasting .shimmerWave3 {
+  animation: shimmerRise 1.7s linear infinite 0.7s;
+}
+
+@keyframes shimmerRise {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+
+/* 6. Toast slot mover:
+   - idle: input image sits up in the slot (0px)
+   - toasting: drops down inside toaster (276px)
+   - popped: output image springs up partway out of the slot (44px) */
+.toastMover {
+  transform: translateY(0px);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.isToasting .toastMover {
+  transform: translateY(276px);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.isPopped .toastMover {
+  transform: translateY(44px);
+  transition: transform 0.55s cubic-bezier(0.26, 1.52, 0.44, 1);
+}
+
+.justPopped .bodyRig {
+  animation: popRecoil 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popRecoil {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(4px) scale(1.015, 0.985);
+  }
+  65% {
+    transform: translateY(-3px) scale(0.995, 1.01);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* Minimal mobile-friendly controls below toaster */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding-inline: 24px;
+}
+
+.actionButton {
+  appearance: none;
+  border: 0;
+  background: #b42228;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(180, 34, 40, 0.28);
+  transition:
+    background 150ms ease,
+    transform 120ms ease,
+    opacity 150ms ease;
+}
+
+.actionButton:hover {
+  background: #971b21;
+}
+
+.actionButton:active {
+  transform: scale(0.97);
+}
+
+.actionButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.hint {
+  font-size: 11px;
+  color: #6b6860;
+  text-align: center;
+}
